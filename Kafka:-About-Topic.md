@@ -64,14 +64,25 @@
 
 ### Producer ACKS
 - acks는 확인의 의미로, producer가 push한 메시지가 브로커에 잘 전달되었는지를 확인하기 위한 옵션이다.
+
+<img width="800" alt="image" src="https://user-images.githubusercontent.com/86760744/205598776-53d7da17-ee14-41d8-97a5-f2bf0d132827.png">
+
 - `acks = 0`
   * Producer가 메시지를 보내고 브로커에게 잘 되었는지를 확인하지 않는다.
     + 메시지를 보내기만 하면 되는 경우로, 성능이 가장 뛰어나지만 메시지가 정상적으로 전달되고 있는지를 보장하지 않는다.
     + 메시지 유실보다 처리량이 우선된느 경우에 적용을 고민해볼 수 있다.
+
+<img width="800" alt="image" src="https://user-images.githubusercontent.com/86760744/205598812-1a7833ac-4d9d-4f7f-a9d9-5357efc33572.png">
+
 - `acks = 1`
   * Producer가 메시지를 보내고, leader partition에 메시지가 제대로 전달되었는지를 확인하기 위한 옵션이다.
     + Leader는 메시지를 받아 로그 파일에 이를 추가하고, 다른 follower들이 메시지를 복제하는 것을 기다리지 않고 잘 전달되었다고 producer에게 알린다.
     + 리더가 메시지를 받고 바로 장애가 발생할 경우 메시지가 유실될 수 있다.
+
+<img width="800" alt="image" src="https://user-images.githubusercontent.com/86760744/205598869-0da10956-ea3b-4ac9-a8c3-a0c1f5b27ca0.png">
+
 - `acks = all (-1)`
   * Producer가 메시지를 보내고, leader와 모든 ISR follower들에 메시지가 제대로 전달되었는지를 확인하기 위한 옵션이다.
     + 메시지 전달에 있어 상대적으로 매우 긴 시간이 필요하지만 월등한 안정성을 제공하는 옵션이다.
+
+> Reference: https://www.conduktor.io/kafka/kafka-topic-replication
