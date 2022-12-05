@@ -1,4 +1,3 @@
-# Kafka: Producer & Consumer
 # Producer
 - 프로듀서는 메시지를 생산하고 topic에 메시지를 쓴다.
 - 프로듀서는 컨슈머의 존재를 알지 못하고 카프카에 메시지를 쓴다.
