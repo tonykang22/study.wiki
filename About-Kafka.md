@@ -1,4 +1,3 @@
-# About Kafka
 ## 기존 메시징 시스템과의 차이점
 <img width="1300" alt="image" src="https://user-images.githubusercontent.com/86760744/205552502-29c024a7-49c2-46f2-8ef4-f4e48df12dc2.png">
 
